@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext.jsx";
+import { CartProvider } from "./context/CartContext.jsx";
 import Index from "./pages/Index.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
@@ -11,8 +12,9 @@ import BuyerDashboard from "./pages/BuyerDashboard.jsx";
 import ManufacturerDashboard from "./pages/ManufacturerDashboard.jsx";
 import CategoriesPage from "./pages/CategoriesPage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
+import CartPage from "./pages/CartPage.jsx";
+import WishlistPage from "./pages/WishlistPage.jsx";
 
-// Shows a spinner while rehydrating auth from localStorage
 const AppRoutes = () => {
   const { loading } = useAuth();
   if (loading) {
@@ -37,6 +39,8 @@ const AppRoutes = () => {
       <Route path="/manufacturer/dashboard" element={<ManufacturerDashboard />} />
       <Route path="/categories" element={<CategoriesPage />} />
       <Route path="/profile" element={<ProfilePage />} />
+      <Route path="/cart" element={<CartPage />} />
+      <Route path="/wishlist" element={<WishlistPage />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
@@ -44,9 +48,11 @@ const AppRoutes = () => {
 
 const App = () => (
   <AuthProvider>
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
+    <CartProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </CartProvider>
   </AuthProvider>
 );
 export default App;
